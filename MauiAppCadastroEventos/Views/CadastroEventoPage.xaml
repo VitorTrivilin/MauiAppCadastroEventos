@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCadastroEventos.Views.CadastroEventoPage"
+             Title="Cadastro de Evento">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Cadastro de Evento" FontSize="24" FontAttributes="Bold" TextColor="#512BD4" HorizontalTextAlignment="Center" />
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="20" Margin="20" Background="#000000" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout>
+                    <Label Text="Nome do Evento" FontAttributes="Bold" FontSize="14" />
+                    <Entry x:Name="NomeEventoEntry" Placeholder="Digite o nome do evento" Text="{Binding NomeEvento}" Margin="0,0,0,5" />
+
+                    <Label Text="Local do Evento" FontAttributes="Bold" FontSize="14" />
+                    <Entry x:Name="LocalEventoEntry" Placeholder="Digite o local do evento" Text="{Binding LocalEvento}" Margin="0,0,0,5" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="20" Margin="20" Background="#000000" StrokeShape="RoundRectangle 10">
+                <Grid ColumnDefinitions="*,*,*">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="Data de Início" FontAttributes="Bold" FontSize="14" />
+                        <DatePicker x:Name="DataInicioDatePicker" Date="{Binding DataInicio}" Margin="0,5,0,5" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" >
+                        <Label Text="Data de Término" FontAttributes="Bold" FontSize="14" />
+                        <DatePicker x:Name="DataTerminoDatePicker" Date="{Binding DataTermino}" Margin="0,5,0,5" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" Spacing="15" VerticalOptions="Center">
+                        <Label Text="{Binding DuracaoEmDias, StringFormat='Duração: {0} dia(s)'}" FontSize="16" TextColor="#512BD4" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="20" Margin="20" Background="#000000" StrokeShape="RoundRectangle 10">
+                <Grid ColumnDefinitions="*,*">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="Número de Participantes" FontAttributes="Bold" FontSize="14" />
+                        <Entry x:Name="NumeroParticipantesEntry" Placeholder="Digite o número de participantes" Text="{Binding NumeroParticipantes}" Keyboard="Numeric" Margin="20,10,20,10" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="Custo por Participante R$" FontAttributes="Bold" FontSize="14" />
+                        <Entry x:Name="CustoPorParticipanteEntry" Placeholder="Digite o custo por participante" Text="{Binding CustoPorParticipante}" Keyboard="Numeric" Margin="20,10,20,10" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+
+
+            <Border Stroke="#512BD4" StrokeThickness="2" Padding="20" Margin="20" Background="#000000" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Custo Total do Evento" FontAttributes="Bold" FontSize="14" />
+                    <Label Text="{Binding CustoTotal, StringFormat='Total: R$ {0:F2}'}" FontSize="18" TextColor="#512BD4" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+
+            <StackLayout Orientation="Horizontal" Spacing="10" Margin="0,20,0,0">
+                <Button x:Name="ContinuarButton" Text="Continuar" Clicked="OnContinuarClicked" BackgroundColor="#512BD4" TextColor="White" FontAttributes="Bold" HorizontalOptions="FillAndExpand" CornerRadius="5" />
+                <Button x:Name="LimparButton" Text="Limpar" Clicked="OnLimparClicked" BackgroundColor="#E0E0E0" TextColor="Black" FontAttributes="Bold" HorizontalOptions="FillAndExpand" CornerRadius="5" />
+            </StackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
